@@ -1,0 +1,453 @@
+:root{
+    color-scheme:dark;
+    --bg:#171514;
+    --panel:#1d1b1a;
+    --panel-deep:#171615;
+    --line:#34302d;
+    -text:#f2efec;
+    --muted:#aaa39d;
+    --orange:#f47718;
+    -green:#25a85b;
+    --red:#d52c2c;
+    --yellow:#e89a17
+}
+
+*{
+    box-sizing:border-box
+}
+
+body{
+    margin:0;
+    background:radial-gradient(ellipse at 50% 0%,#24201d 0%,var(--bg) 60%);
+    color:var(--text);
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+    font-size:15px;
+    min-height:100vh
+}
+
+.page-shell{
+    max-width:1600px;
+    padding-left:28px;
+    padding-right:28px
+}
+
+.site-header{
+    padding:24px 0 14px
+}
+
+.brand{
+    color:#f6f3f0;
+    text-decoration:none;
+    font-size:32px;
+    font-weight:750;
+    letter-spacing:-1.3px
+}
+
+.brand span{
+    color:var(--orange)
+}
+
+.panel{
+    background:linear-gradient(145deg,rgba(34,31,29,.97),rgba(25,23,22,.98));
+    border:1px solid var(--line);
+    border-radius:13px;box-shadow:0 12px 35px rgba(0,0,0,.12);
+    padding:24px
+}
+
+.section-heading,.chart-title{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:22px
+}
+
+.section-heading h1,.section-heading h2,.chart-title h2{
+    font-size:21px;
+    font-weight:650;
+    margin:0;
+    letter-spacing:-.3px
+}
+
+.heading-mark{
+    font-size:25px;
+    line-height:1;
+    color:var(--orange);
+    font-weight:700
+}
+
+.schedule-filters{
+    display:grid;
+    grid-template-columns:1fr .8fr;
+    gap:12px;margin-bottom:20px;
+    max-width:660px
+}
+
+.dark-control{
+    background-color:#191817!important;
+    border:1px solid #3b3632!important;
+    color:var(--text)!important;border-radius:9px!important;min-height:47px;
+    padding:10px 14px
+}
+
+.dark-control:focus{
+    border-color:var(--orange)!important;
+    box-shadow:0 0 0 .18rem rgba(244,119,24,.15)!important
+}
+
+.dark-control option{
+    background:#211e1c;
+    color:var(--text)
+}
+
+.form-label{
+    display:block;color:#eee9e5;
+    font-weight:600;
+    margin-bottom:9px
+}
+
+.schedule-table-wrap{
+    border:1px solid #35312e;
+    border-radius:10px;
+    padding:12px;
+    background:rgba(0,0,0,.10)
+}
+
+.schedule-grid{
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:10px
+}
+
+.time-slot{
+    min-height:76px;
+    border:1px solid transparent;
+    border-radius:7px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;padding:8px 4px;
+    text-align:center;
+    transition:filter .18s ease,border-color .18s ease
+}
+
+.time-slot strong{
+    font-size:16px;line-height:1.2;font-weight:700;color:#fff;font-variant-numeric:tabular-nums
+}
+
+.time-slot span{
+    font-size:11px;line-height:1.25;
+    color:rgba(255,255,255,.88)
+}
+
+.time-slot.status-free{
+    background:#236b43;
+    border-color:#318956
+}
+
+.time-slot.status-busy{
+    background:#922b2b;
+    border-color:#b33a3a
+}
+
+.time-slot.status-pending{
+    background:#95600e;
+    border-color:#b47b1a
+}
+
+.time-slot:hover{
+    filter:brightness(1.12)
+}
+
+.schedule-legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    margin:12px 2px 0;
+    color:var(--muted);
+    font-size:12px
+}
+
+.schedule-legend span{
+    display:inline-flex;
+    align-items:center;
+    gap:7px
+}
+
+.legend-dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    display:inline-block
+}
+
+.dot-free{
+    background:var(--green)
+}
+
+.dot-busy{
+    background:var(--red)
+}
+
+.dot-pending{
+    background:var(--yellow)
+}
+
+.chart-section{
+    padding-top:27px
+}
+
+.chart-title{
+    margin-bottom:13px
+}
+
+.chart-title h2{
+    font-size:18px
+}
+
+.chart-wrap{
+    height:190px;position:relative
+}
+
+.booking-panel .section-heading{
+    margin-bottom:25px
+}
+
+.booking-panel .mb-4{
+    margin-bottom:1.35rem!important
+}
+
+.equipment-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px
+}
+
+.check-option,.radio-option{
+    display:flex;
+    align-items:flex-start;
+    gap:9px;color:#e8e3df;
+    cursor:pointer;
+    line-height:1.35
+}
+
+.check-option input,.radio-option input{
+    accent-color:var(--orange);
+    width:18px;
+    height:18px;
+    flex:0 0 auto;
+    margin-top:1px
+}
+
+.check-option small{
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:3px
+}
+
+.payment-options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px
+}
+
+.price-box{
+    border:1px solid #3b3632;
+    border-radius:10px;
+    padding:16px 18px;
+    margin:4px 0 14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    flex-wrap:wrap;
+    background:rgba(0,0,0,.12)
+}
+
+.price-label{
+    display:block;
+    color:#eee9e5;
+    margin-bottom:3px
+}
+
+.price-box strong{
+    font-size:30px;
+    color:var(--orange);
+    font-weight:750;
+    letter-spacing:-.6px
+}
+
+.details-toggle{
+    border:0;
+    background:none;
+    color:#b9b1aa;
+    font-size:13px;
+    padding:7px 0;
+    align-self:center
+}
+
+.details-toggle:hover{
+    color:var(--orange)
+}
+
+.price-details{
+    width:100%;
+    border-top:1px solid var(--line);
+    padding-top:12px;
+    margin-top:6px
+}
+
+.price-details div{
+    display:flex;
+    justify-content:space-between;
+    padding:4px 0;
+    color:var(--muted);
+    font-size:13px
+}
+
+.price-details b{
+    color:var(--text);
+    font-weight:600
+}
+
+.price-note{
+    font-size:12px;
+    color:var(--muted);
+    margin:8px 0 0
+}
+
+.submit-btn{
+    background:var(--orange);
+    color:#17110c;
+    border:0;
+    border-radius:9px;
+    min-height:48px;
+    font-weight:750;
+    font-size:16px;
+    transition:background-color .18s ease,transform .18s ease
+}
+
+.submit-btn:hover{
+    background:#ff8a2c;
+    color:#17110c;
+    transform:translateY(-1px)
+}
+
+.submit-btn:disabled{
+    background:#625044;
+    color:#b8aaa0;
+    cursor:not-allowed;
+    transform:none
+}
+
+.availability-message{
+    min-height:0;
+    margin:0 0 10px;
+    color:#ff8585;
+    font-size:13px
+}
+
+.availability-message:not(:empty){
+    padding:9px 11px;
+    border:1px solid rgba(213,44,44,.35);
+    border-radius:8px;
+    background:rgba(213,44,44,.08)
+}
+
+.alert{
+    border-radius:9px
+}
+
+.alert-success{
+    background:#173323;
+    color:#b7f0ca;
+    border-color:#285c3d
+}
+
+.alert-danger{
+    background:#381d1d;
+    color:#ffc2c2;
+    border-color:#713434
+}
+
+@media(min-width:1200px){
+    .booking-panel{
+        position:relative
+    }
+
+    .schedule-panel{
+        min-height:100%
+    }
+}
+
+@media(max-width:1199.98px){
+    .page-shell{
+        max-width:1000px
+    }
+    
+    .booking-panel{
+        margin-bottom:20px
+    }
+}
+
+@media(max-width:575.98px){
+    .page-shell{
+        padding-left:14px;
+        padding-right:14px
+    }
+    
+    .site-header{
+        padding-top:17px
+    }
+    
+    .brand{
+        font-size:27px
+    }
+    
+    .panel{
+        padding:17px 14px
+    }
+    
+    .section-heading h1,.section-heading h2{
+        font-size:19px
+    }
+    
+    .schedule-filters{
+        grid-template-columns:1fr
+    }
+    
+    .equipment-grid{
+        grid-template-columns:1fr
+    }
+    
+    .schedule-grid{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:8px
+    }
+    
+    .time-slot{
+        min-height:66px
+    }
+    
+    .time-slot strong{
+        font-size:15px
+    }
+    
+    .schedule-legend{
+        gap:10px;
+        font-size:11px
+    }
+    
+    .payment-options{
+        gap:14px
+    }
+    
+    .chart-wrap{
+        height:180px
+    }
+    
+    .price-box strong{
+        font-size:26px
+    }
+}
